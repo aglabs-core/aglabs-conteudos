@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
@@ -32,7 +33,7 @@ test('the library landing page has a self canonical', () => {
 });
 
 test('generated sitemap is fresh, unique and retains the four public motion subguides', () => {
-  const urls = sitemapUrls(new URL('../', import.meta.url).pathname);
+  const urls = sitemapUrls(fileURLToPath(new URL('../', import.meta.url)));
   assert.equal(urls.length, 76, '71 catalog guides + 4 linked subguides + home');
   assert.equal(new Set(urls).size, urls.length);
   for (const slug of ['prompts', 'completos', 'claro', 'negocio']) assert.ok(urls.includes(`${SITE}/conteudos/motion/${slug}`));
