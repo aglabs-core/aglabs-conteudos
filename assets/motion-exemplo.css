@@ -1,0 +1,31 @@
+.lab12{margin-bottom:28px;border:1px solid var(--line);background:var(--bg2);border-radius:10px;padding:0 clamp(12px,3vw,24px)}
+.lab12 summary{cursor:pointer;padding:17px 0;color:var(--ink);font-weight:600}
+.lab12 summary span{color:#d4d4d4;font:12px var(--m);margin-left:6px;white-space:nowrap}
+.lab12 summary::marker,.lab12 a{color:#ff9586}
+.lab12 .box{margin:17px 0}
+.lab12 .bar{gap:6px;flex-wrap:wrap}
+.lab12 .bar span{color:#b3b3b3}
+.lab12 .bar button{min-height:38px;max-width:100%;white-space:normal}
+.lab12-grid{display:grid;grid-template-columns:minmax(153px,34%) minmax(0,1fr);gap:24px;align-items:center}
+.lab12 p{font-size:14px;color:#c3c4c7;margin-top:10px}
+.lab12 p.lab12-about{border-top:1px solid var(--line);padding-top:14px;margin-top:18px;font-size:13px}
+.lab12 a{font-weight:600}
+.lab12 label{display:block;margin:16px 0 6px;font-size:13px}
+.lab12-controls{display:flex;gap:7px;flex-wrap:wrap}
+.lab12-controls .btn,.lab12-controls select{min-height:44px;max-width:100%}
+.lab12-controls .btn:hover{background:#922319}
+.lab12-controls select{border:1px solid #666;border-radius:4px;padding:0 10px;background:var(--bg);color:var(--ink);font:15px var(--m)}
+.lab12 :focus-visible{outline:2px solid #ff9586;outline-offset:3px}
+#lab12-result{min-height:40px;font-size:13px}
+.lab12-screen{width:100%;max-width:222px;justify-self:center;aspect-ratio:9/16;border-radius:12px;padding:9% 7%;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:radial-gradient(circle at 100% 10%,#56251d 0%,#18100f 48%,#0c0c0c 90%);box-shadow:inset 0 0 0 1px var(--line);container-type:inline-size;line-height:1.1}
+.lab12-label,.lab12-schedule>div{display:flex;justify-content:space-between;align-items:center}
+.lab12-label{font:6cqw var(--m);color:#e2d6cf}
+#lab12-title{font-size:14cqw;font-weight:800;letter-spacing:-.045em;min-height:2.25em;white-space:pre-line;line-height:1.04}
+.lab12-schedule{background:#fff5ea;border-radius:5px;padding:2cqw}
+.lab12-schedule>div{padding:6cqw 5cqw;color:#201911;font-weight:700;font-size:10cqw;line-height:1.1;border-radius:4px}
+.lab12-schedule b{font-family:var(--m);font-size:9cqw;color:inherit}
+#lab12-target.ajuste{background:#ff9074}
+.lab12-cta{font-size:8cqw;color:#ffb39d;font-weight:600;min-height:2.2em}
+.lab12-bar{background:#433431;height:3px;border-radius:6px}
+#lab12-fill{display:block;width:100%;height:3px;border-radius:6px;background:#ff9074;transform:scaleX(0);transform-origin:left}
+@media(max-width:565px){.lab12-grid{grid-template-columns:1fr;gap:16px}.lab12-screen{max-width:164px;padding:13px 12px}.lab12 summary span{display:none}.lab12 .btn{font-size:13px;padding-inline:11px}}
