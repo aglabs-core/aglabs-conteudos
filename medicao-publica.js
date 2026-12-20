@@ -241,28 +241,27 @@
     return true;
   }
 
-  // A faixa faz parte da página. Depois da decisão não fica nenhum controle flutuante.
+  // A escolha inicial flutua no canto. Na política, o controle fica dentro da seção aberta.
   function notice(choice, onSelect) {
     const shell = document.createElement('div');
     shell.id = 'ag-escolha';
     if (!current) shell.classList.add('privacidade');
-    shell.className = 'escuro';
+    shell.classList.add('escuro');
     const root = shell.attachShadow({ mode: 'open' });
     const style = document.createElement('style');
     style.textContent = [
-      ':host{all:initial;display:block;flex:none;box-sizing:border-box;min-width:0;color-scheme:inherit}',
-      'section{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px;padding:5px 10px;background:#f5f6f8;color:#333942;border-bottom:1px solid #1018281a;font:13px/1.4 system-ui,sans-serif;text-align:center}',
-      ':host(.escuro) section{background:#181a1f;color:#e1e4e9;border-color:#ffffff20}',
-      ':host-context(.dark) section{background:#181a1f;color:#e1e4e9;border-color:#ffffff20}',
-      'span{overflow-wrap:anywhere}a{color:inherit;text-underline-offset:3px;margin-left:6px}',
-      'div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}',
-      'button{cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;border-radius:7px;min-width:82px;min-height:32px;padding:4px 12px;font:inherit;font-weight:550}',
-      'button{border-color:color-mix(in srgb,currentColor 36%,transparent)}button:hover{background:color-mix(in srgb,currentColor 9%,transparent)}',
+      ':host{all:initial;display:block;box-sizing:border-box;min-width:0;color:inherit;color-scheme:inherit}',
+      ':host(:not(.privacidade)){position:fixed;z-index:1000;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));width:min(248px,calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)))}',
+      'section{display:grid;gap:10px;padding:12px;border:1px solid #10182824;border-radius:14px;background:#fff;color:#242932;box-shadow:0 4px 20px #1018281f;font:13px/1.4 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere}',
+      ':host(.escuro) section{background:#181a1f;color:#f1f3f6;border-color:#ffffff30}',
+      ':host-context(.dark) section{background:#181a1f;color:#f1f3f6;border-color:#ffffff30}',
+      ':host(.privacidade) section{background:transparent;border:0;box-shadow:none;color:inherit;padding:4px;max-width:248px}',
+      'a{display:block;width:fit-content;color:inherit;text-underline-offset:3px;margin-top:2px}',
+      'div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}',
+      'button{cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;border-radius:8px;min-height:36px;padding:4px;font:inherit;font-weight:600;overflow-wrap:anywhere}',
+      'button{border-color:color-mix(in srgb,currentColor 42%,transparent)}button:hover{background:color-mix(in srgb,currentColor 9%,transparent)}',
       'button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:2px}',
-      '@media(pointer:coarse){button{min-height:40px}}',
-      '@media(max-width:540px){section{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;text-align:left;padding:6px 12px}span{text-wrap:balance}a{margin:0;white-space:nowrap}div{gap:6px}button{min-height:40px;min-width:72px;padding:4px 8px}}',
-      '@media(max-width:339px){section{display:flex;text-align:center;gap:4px;padding:5px 8px}button{min-width:92px}}',
-      ':host(.privacidade) section{display:flex;text-align:center}',
+      '@media(pointer:coarse),(max-width:540px){button{min-height:40px}}',
       '@media print{:host{display:none}}'
     ].join('');
     const box = document.createElement('section');
