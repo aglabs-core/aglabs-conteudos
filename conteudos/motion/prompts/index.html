@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/marca.css">
-<link rel="stylesheet" href="/assets/motion-exemplo.css">
+  <script src="/medicao-publica.js" defer></script>
 </head>
 <body>
 
@@ -42,7 +42,7 @@
     <h1>6 prompts de motion<br><span>sem After Effects.</span></h1>
     <p class="lead">Seis animações curtas para o Claude escrever em código e entregar em MP4. Sem cadastro.</p>
     <div class="meta">6 prompts &middot; 6 pr&eacute;vias em v&iacute;deo</div>
-    <nav class="jump" aria-label="Neste guia"><a href="#como">Como usar</a><a href="#experimente" style="color:#ff9586">Testar 12 segundos</a><a href="#c1">Título Cinético</a><a href="#c2">Contador</a><a href="#c3">Gráfico De Barras</a><a href="#c4">Entrada De Logo</a><a href="#c5">Faixa De Notícia</a><a href="#c6">Citação</a></nav>
+    <nav class="jump" aria-label="Neste guia"><a href="#como">Como usar</a><a href="#c1">Título Cinético</a><a href="#c2">Contador</a><a href="#c3">Gráfico De Barras</a><a href="#c4">Entrada De Logo</a><a href="#c5">Faixa De Notícia</a><a href="#c6">Citação</a></nav>
   </div>
 
   <div class="sec" id="como">
@@ -50,47 +50,15 @@
     <ol>
       <li>Escolha a anima&ccedil;&atilde;o e copie o prompt.</li>
       <li>Troque <b>o que est&aacute; entre par&ecirc;nteses</b>: a frase, o n&uacute;mero, os dados, a cor.</li>
-      <li>Cole no Claude. Ele escreve a anima&ccedil;&atilde;o em c&oacute;digo e renderiza o <b>MP4 em 1080&times;1920</b>, pronto para o Reels.</li>
-      <li>N&atilde;o gostou de um detalhe? Pe&ccedil;a o ajuste (&ldquo;mais r&aacute;pido&rdquo;, &ldquo;troca a cor&rdquo;, &ldquo;fonte mais pesada&rdquo;) e ele renderiza de novo.</li>
+      <li>Cole no Claude e peça uma prévia. Confira a leitura dos textos e a ordem das cenas antes de solicitar o <b>MP4 em 1080&times;1920</b>.</li>
+      <li>Faça um ajuste por vez. Por exemplo, peça para manter a frase final por mais um segundo sem mudar o resto do vídeo.</li>
     </ol>
-    <p class="note"><b>Para sair em MP4,</b> o Claude precisa poder executar c&oacute;digo: funciona no Claude Code e no app com cria&ccedil;&atilde;o de arquivos ligada. Se voc&ecirc; tiver as skills <b>hyperframes</b>, <b>remotion</b> ou <b>video-use</b> instaladas, o prompt j&aacute; manda usar a que der o melhor acabamento. Sem execu&ccedil;&atilde;o de c&oacute;digo, ele entrega a anima&ccedil;&atilde;o rodando e explica como exportar.</p>
+    <p class="note"><b>Para gerar o MP4</b>, o ambiente precisa executar o código e ter um renderizador de vídeo disponível. Se receber apenas o código, peça à IA as instruções para executar o projeto no computador.</p>
     <p class="note">As pr&eacute;vias abaixo foram feitas em c&oacute;digo e renderizadas em MP4, do mesmo jeito.</p>
   </div>
 
-  <details class="lab12" id="experimente">
-    <summary>Teste um motion de 12 segundos <span>Sem cadastro</span></summary>
-    <div class="lab12-grid">
-      <div class="lab12-screen" aria-hidden="true">
-        <div class="lab12-label"><span>RETIRADAS</span><span id="lab12-index">01 / 03</span></div>
-        <div id="lab12-title">Dois pedidos.<br>Uma hora só.</div>
-        <div class="lab12-schedule">
-          <div><span>Trufas</span><b>15h</b></div>
-          <div id="lab12-target"><span>Torta</span><b id="lab12-time">15h</b></div>
-        </div>
-        <div class="lab12-cta" id="lab12-cta">Qual é o conflito?</div>
-        <div class="lab12-bar"><i id="lab12-fill"></i></div>
-      </div>
-      <div>
-        <h2>O que precisa se mexer?</h2>
-        <p>Uma confeiteira marcou duas retiradas para as 15h. Mude o horário da torta. Repare no que fica parado.</p>
-        <div id="lab12-controls" hidden>
-          <label for="lab12-hour">Nova retirada da torta</label>
-          <div class="lab12-controls">
-            <select id="lab12-hour"><option>15h15</option><option selected>15h30</option><option>15h45</option></select>
-            <button type="button" class="btn" id="lab12-view">Ver animação</button>
-          </div>
-          <p role="status" id="lab12-result"></p>
-        </div>
-        <p class="lab12-about"><a href="https://fabrica-videos-motion.pages.dev/#programa">Ver o programa do minicurso &#8599;</a><br>Inscrições em breve.</p>
-      </div>
-    </div>
-    <div class="box">
-      <div class="bar"><span>Seu exemplo</span><button type="button" data-copy>copiar</button></div>
-      <pre id="lab12-prompt">Crie uma animação vertical de 12 segundos. Duas retiradas começam às 15h. Troque só a retirada da torta para 15h30 e deixe a confirmação visível.</pre>
-    </div>
-  </details>
-
   <div class="sec" id="c1">
+    <span id="experimente" aria-hidden="true"></span>
     <h2><em>01</em>Título Cinético</h2>
     <p class="sub">Uma palavra por vez, no ritmo</p>
     <video src="/assets/motion/01-titulo-cinetico.mp4" poster="/assets/motion/01-titulo-cinetico.jpg" controls muted loop playsinline preload="none" style="display:block;width:220px;max-width:60%;border-radius:12px;margin:14px 0 18px;border:1px solid rgba(128,128,128,.25)"></video>
@@ -150,6 +118,12 @@
     </div>
   </div>
 
+  <div class="sec">
+    <h2>Do prompt ao vídeo completo</h2>
+    <p>Veja como a AG LABS usa esses movimentos em apresentações de produto, explicações e vídeos de marca.</p>
+    <p class="note"><a href="https://fabrica-videos-motion.pages.dev/#destaques">Ver os vídeos da Fábrica de Vídeos Motion &#8599;</a> · Inscrições em breve.</p>
+  </div>
+
   <div class="proximo-passo" id="proximo-passo">
     <div class="app-cta">
       <div>
@@ -168,6 +142,5 @@
 </div></footer>
 
 <script src="/assets/style.js" defer></script>
-<script src="/assets/motion-exemplo.js" defer></script>
 </body>
 </html>
