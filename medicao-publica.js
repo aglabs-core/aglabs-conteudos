@@ -234,14 +234,73 @@
       }
     } catch { /* Armazenamento bloqueado. */ }
   }
-  function preferences(expand = false) {
+  function saveChoice(value) {
+    try { localStorage.setItem(key, value + '|' + Date.now()); }
+    catch { removeFrame(); eraseOwnCookies(); return false; }
+    if (value === 'no') { removeFrame(); eraseOwnCookies(); }
+    return true;
+  }
+
+  // A faixa faz parte da página. Depois da decisão não fica nenhum controle flutuante.
+  function notice(choice, onSelect) {
+    const shell = document.createElement('div');
+    shell.id = 'ag-escolha';
+    if (!current) shell.classList.add('privacidade');
+    shell.className = 'escuro';
+    const root = shell.attachShadow({ mode: 'open' });
+    const style = document.createElement('style');
+    style.textContent = [
+      ':host{all:initial;display:block;flex:none;box-sizing:border-box;min-width:0;color-scheme:inherit}',
+      'section{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px;padding:5px 10px;background:#f5f6f8;color:#333942;border-bottom:1px solid #1018281a;font:13px/1.4 system-ui,sans-serif;text-align:center}',
+      ':host(.escuro) section{background:#181a1f;color:#e1e4e9;border-color:#ffffff20}',
+      ':host-context(.dark) section{background:#181a1f;color:#e1e4e9;border-color:#ffffff20}',
+      'span{overflow-wrap:anywhere}a{color:inherit;text-underline-offset:3px;margin-left:6px}',
+      'div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}',
+      'button{cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;border-radius:7px;min-width:82px;min-height:32px;padding:4px 12px;font:inherit;font-weight:550}',
+      'button{border-color:color-mix(in srgb,currentColor 36%,transparent)}button:hover{background:color-mix(in srgb,currentColor 9%,transparent)}',
+      'button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:2px}',
+      '@media(pointer:coarse){button{min-height:40px}}',
+      '@media(max-width:540px){section{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;text-align:left;padding:6px 12px}span{text-wrap:balance}a{margin:0;white-space:nowrap}div{gap:6px}button{min-height:40px;min-width:72px;padding:4px 8px}}',
+      '@media(max-width:339px){section{display:flex;text-align:center;gap:4px;padding:5px 8px}button{min-width:92px}}',
+      ':host(.privacidade) section{display:flex;text-align:center}',
+      '@media print{:host{display:none}}'
+    ].join('');
+    const box = document.createElement('section');
+    box.setAttribute('aria-label', 'Cookies de análise do Google Analytics por até 90 dias');
+    const text = document.createElement('span');
+    text.textContent = choice === 'yes' ? 'Cookies de análise ativados.' :
+      choice === 'no' ? 'Cookies de análise desativados.' : 'Usar cookies para medir visitas?';
+    if (current) {
+      const link = document.createElement('a');
+      link.href = policy;
+      link.textContent = 'Privacidade';
+      link.target = '_blank';
+      link.rel = 'noreferrer';
+      text.append(' ', link);
+    }
+    const buttons = document.createElement('div');
+    for (const [value, label] of [['no', 'Recusar'], ['yes', 'Aceitar']]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.addEventListener('click', () => onSelect(value));
+      buttons.append(button);
+    }
+    box.append(text, buttons);
+    root.append(style, box);
+    return shell;
+  }
+
+  function preferences() {
     clearTimeout(expiryTimer);
     panel?.remove();
     panel = null;
     if (!current || disallow()) return;
     try { localStorage.getItem(key); } catch { return; }
     const choice = permission();
-    if (choice) {
+    // A política da AG LABS aponta explicitamente para a escolha nesta origem.
+    const review = current === '/' && location.hash === '#preferencias-de-cookies';
+    if (choice && !review) {
       const until = Number((localStorage.getItem(key) || '').split('|')[1]) + expiry * 1000;
       const check = () => {
         if (permission() === choice) {
@@ -253,62 +312,17 @@
         }
       };
       check();
+      return;
     }
-    const shell = document.createElement('div');
-    shell.id = 'ag-escolha';
-    const root = shell.attachShadow({ mode: 'open' });
-    const box = document.createElement('section');
-    const style = document.createElement('style');
-    style.textContent = [
-      ':host{all:initial;position:fixed;bottom:max(14px, env(safe-area-inset-bottom));left:12px;z-index:1040;width:max-content;max-width:calc(100vw - 24px);color-scheme:light;pointer-events:none}',
-      'section{pointer-events:auto;background:white;color:#14283a;font:14px/1.45 system-ui, sans-serif;border:1px solid #b8c8ce;box-shadow:0 5px 21px #09233a22;border-radius:17px;padding:17px;box-sizing:border-box;width:min(360px,calc(100vw - 24px));max-height:72dvh;overflow:auto}',
-      'section.small{padding:0;width:auto;box-shadow:0 2px 6px #09233a18;border-radius:24px}',
-      'strong{display:block;font-size:16px}p{margin:7px 0 13px}a{color:#07555a;text-underline-offset:2px}',
-      'div{display:flex;gap:8px;flex-wrap:wrap}button{flex:1 0 auto;cursor:pointer;border:1px solid #186166;background:#eef8f5;color:#104849;border-radius:10px;font:600 14px/1.4 system-ui;padding:11px}',
-      'button:is(:hover,:focus-visible){background:#d5f2ec}button:focus-visible,a:focus-visible{outline:3px solid #167bba;outline-offset:1px}',
-      '.small button{border:0;background:white;padding:7px 12px;border-radius:24px;font-size:12px}.small button:hover{background:#eef8f5}'
-    ].join('');
-    const button = (label, action) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = label;
-      b.addEventListener('click', action);
-      return b;
-    };
-    function choose(v) {
-      try { localStorage.setItem(key, v + '|' + Date.now()); }
-      catch { removeFrame(); panel?.remove(); return; }
-      if (v === 'no') { removeFrame(); eraseOwnCookies(); }
-      preferences();
-      sync();
-      panel?.shadowRoot?.querySelector('button')?.focus({ preventScroll: true });
-    }
-    box.setAttribute('aria-label', 'Preferências de estatísticas');
-    if (!choice || expand) {
-      const title = document.createElement('strong');
-      title.textContent = expand ? 'Estatísticas opcionais' : 'Podemos medir estas visitas?';
-      const text = document.createElement('p');
-      const link = document.createElement('a');
-      link.href = policy;
-      link.textContent = 'Privacidade';
-      link.target = '_blank';
-      link.rel = 'noreferrer';
-      text.append('Com sua permissão, usamos cookies do Google Analytics por até 90 dias para entender visitas e cliques nas páginas públicas. Você pode mudar sua escolha em Estatísticas. ', link);
-      const buttons = document.createElement('div');
-      buttons.append(button(choice === 'yes' ? 'Desativar' : 'Recusar', () => choose('no')),
-        button(choice === 'yes' ? 'Manter' : 'Permitir', () => choose('yes')));
-      box.append(title, text, buttons);
-    } else {
-      box.className = 'small';
-      const toggle = button('Estatísticas', () => preferences(true));
-      toggle.title = 'Mudar preferências do Google Analytics';
-      toggle.setAttribute('aria-label', 'Estatísticas ' + (choice === 'yes' ? 'ativadas' : 'desativadas') + '. Mudar escolha');
-      box.append(toggle);
-    }
-    root.append(style, box);
-    document.body.append(shell);
-    panel = shell;
-    if (expand) box.querySelector('button')?.focus({ preventScroll: true });
+    panel = notice(choice, value => {
+      const saved = saveChoice(value);
+      if (review) history.replaceState(history.state, '', location.pathname + location.search);
+      panel?.remove();
+      panel = null;
+      if (saved) { preferences(); sync(); }
+    });
+    document.body.prepend(panel);
+    if (review) panel.scrollIntoView({ block: 'start' });
   }
   function sync() {
     const path = approvedPath(location);
@@ -320,7 +334,10 @@
       pending.length = 0;
       preferences();
     }
-    if (!current || permission() !== 'yes') { removeFrame(); return; }
+    if (!current || (current === '/' && location.hash === '#preferencias-de-cookies') || permission() !== 'yes') {
+      removeFrame();
+      return;
+    }
     if (document.visibilityState !== 'visible') { stopClock(); return; }
     if (!frame) {
       const node = document.createElement('iframe');
@@ -401,6 +418,9 @@
   window.addEventListener('pagehide', () => { clearTimeout(expiryTimer); removeFrame(); current = ''; panel?.remove(); panel = null; });
   window.addEventListener('pageshow', sync);
   window.addEventListener('popstate', sync);
+  window.addEventListener('hashchange', () => {
+    if (current === '/') { preferences(); sync(); }
+  });
   document.addEventListener('visibilitychange', sync);
   if (window.navigation?.addEventListener) window.navigation.addEventListener('currententrychange', sync);
   else new MutationObserver(sync).observe(document.head, { childList: true, subtree: true, characterData: true });
