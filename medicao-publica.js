@@ -130,7 +130,7 @@
     if (permission() !== 'yes' || window.top !== window.parent) return;
     const knownEvents = new Set(['page_view', 'leitura_10s', 'ver_modelos', 'ver_planos', 'abrir_cadastro',
       'abrir_estudio', 'iniciar_roteiro', 'abrir_painel', 'abrir_produto', 'abrir_contato',
-      'abrir_material', 'abrir_motion', 'testar_motion', 'abrir_guia', 'abrir_entrar', 'guia_do_produtor', 'ajuda_da_compra', 'ver_vitrine', 'ver_prompts']);
+      'abrir_material', 'abrir_motion', 'abrir_guia', 'abrir_entrar', 'guia_do_produtor', 'ajuda_da_compra', 'ver_vitrine', 'ver_prompts']);
     const sources = ['instagram','facebook','youtube','whatsapp','linkedin','newsletter','google','aglabs','ag_labs','mecard_card'];
     const media = ['social','organic','email','referral','social-organico','social_organico','cpc','paid_social'];
     const campaigns = ['motion','motion_oficina','cartao_digital','viajeki','mecard','members',
@@ -384,10 +384,6 @@
     if (!frame || !e.isTrusted || (e.button !== undefined && e.button !== 0)) return;
     const target = e.target;
     if (!(target instanceof Element)) return;
-    if (host === 'conteudo.aglabs.ia.br' && current === '/conteudos/motion/prompts' && target.closest('#lab12-view')) {
-      send('testar_motion', current);
-      return;
-    }
     const a = target.closest('a[href]');
     if (!a) return;
     try {
